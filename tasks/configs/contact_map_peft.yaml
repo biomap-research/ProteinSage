@@ -1,0 +1,37 @@
+Output:
+  res_dir: "tasks/results/contact_map"
+  ex_name: "contact_map_peft" # ${oc.env:EXP_NAME, 'default'}
+  offline: ${eval:"int(${oc.env:OFFLINE, '1'})"}
+
+Data:
+  train_data_path: "./datasets/contact_prediction_binary/contact_prediction_binary_train.csv"
+  val_data_path: "./datasets/contact_prediction_binary/contact_prediction_binary_valid.csv"
+  test_data_path: "./datasets/contact_prediction_binary/contact_prediction_binary_test.csv"
+
+Training:
+  epoch: 50  # end epoch
+  lr: 1e-4  # Learning rate
+  lr_scheduler: "cosine"
+  check_val_every_n_epoch: 1
+  seed: 2024
+  batch_size: 1
+  num_workers: 4
+  seq_len: 1024
+
+Model:
+  pretrain_model_name: 'ProteinSage650'
+  finetune_type: 'peft'
+  peft_type: 'lora'
+  lora_r: 8                  # 低秩矩阵的秩
+  lora_alpha: 32             # LoRA 的 alpha 参数
+  lora_dropout: 0.1          # Dropout 防止过拟合
+
+Task:
+  task_name: "contact_map"
+  task_type: "contact"
+  num_classes: 1
+  # metric: "valid_Top(L/5)"
+  # direction: "max"
+
+hydra:
+  output_subdir: null

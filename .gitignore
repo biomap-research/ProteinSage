@@ -1,0 +1,51 @@
+__pycache__
+.DS_Store
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# binaries
+*.so
+
+# tmp files
+*.swp
+
+.coverage_*
+*~
+slurm*
+logs/*
+
+# Data and external artifacts
+datasets/
+bookcorpus_data/
+model_zoom/ProteinSage650/pytorch_model.bin
+
+tmp/
+ds-configs/
+.kube/
+wandb/
+events.out.tfevents.*
+N128/
+old-sota-yamls/
+outputs/
+*.log
+!logs/
+!logs/install_and_smoke_test.log
+tasks/results/
+tasks/checkpoints/
+*.pdb
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.onnx
+*.npy
+*.npz
+*.pkl
+*.pickle
+/zeroshot/msa
+output_model_plots/
