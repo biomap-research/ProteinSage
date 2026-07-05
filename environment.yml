@@ -1,0 +1,39 @@
+name: proteinsage
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pytorch=2.5.1
+  - numpy=1.26.4
+  - pandas=2.2.3
+  - scipy=1.15.1
+  - scikit-learn=1.6.1
+  - rdkit=2024.09.6
+  - tqdm=4.67.1
+  - joblib=1.4.2
+  - attrs=24.2.0
+  - pyyaml=6.0.2
+  - pip:
+      - transformers==4.48.1
+      - tokenizers==0.21.0
+      - safetensors==0.5.2
+      - peft==0.14.0
+      - pytorch-lightning==2.5.0.post0
+      - lightning==2.5.0.post0
+      - hydra-core==1.3.2
+      - omegaconf==2.3.0
+      - wandb==0.19.5
+      - mini3di==0.2.1
+      - vplm==0.0.1
+      - cloudpathlib==0.20.0
+      - biopython==1.85
+      - biotite==0.41.2
+      - tenacity==9.1.2
+      - zstd==1.5.6.6
+      - brotli==1.1.0
+      - msgpack-numpy==0.4.8
+      - einops==0.8.0
+      - sortedcontainers==2.4.0
