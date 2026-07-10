@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://www.biorxiv.org/content/10.64898/2026.03.17.712034v1.abstract"><img alt="Paper" src="https://img.shields.io/badge/Paper-bioRxiv-blue"></a>
-  <a href="#checkpoints"><img alt="Weights" src="https://img.shields.io/badge/Weights-coming%20soon-orange"></a>
+  <a href="https://huggingface.co/biomap-research/ProteinSage"><img alt="Weights" src="https://img.shields.io/badge/Weights-Hugging%20Face-orange"></a>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB">
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.5-EE4C2C">
   <img alt="License" src="https://img.shields.io/badge/License-Apache--2.0-green">
@@ -104,7 +104,7 @@ bash scripts/infer_single_sequence.sh
 
 ## 📄 Checkpoints
 
-The pretrained checkpoint weights will be released soon. Place downloaded checkpoints under `model_zoom/`.
+The pretrained checkpoint weights are available on [Hugging Face](https://huggingface.co/biomap-research/ProteinSage). Pull the model weights before running local inference, and place downloaded checkpoints under `model_zoom/`.
 
 Expected checkpoint layout:
 
