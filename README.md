@@ -176,6 +176,8 @@ Downstream training requires task CSV files, labels, and optional PDB files. Dat
 
 ProteinSage pretraining uses structure-aware protein data derived from structure resources such as the AlphaFold Protein Structure Database and Foldseek clusters.
 
+The downstream data are available on [Datasets](https://drive.google.com/drive/folders/16cjmxXAFyAW-9IwehwBOPfza-yHrX24_?usp=sharing)
+
 For downstream tasks, configs point to task-specific CSV files. The contact-map example expects:
 
 ```text
