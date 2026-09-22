@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.biorxiv.org/content/10.64898/2026.03.17.712034v1.abstract"><img alt="Paper" src="https://img.shields.io/badge/Paper-bioRxiv-blue"></a>
+  <a href="https://www.biorxiv.org/content/10.64898/2026.03.17.712034v2.abstract"><img alt="Paper" src="https://img.shields.io/badge/Paper-bioRxiv-blue"></a>
   <a href="https://huggingface.co/biomap-research/ProteinSage"><img alt="Weights" src="https://img.shields.io/badge/Weights-Hugging%20Face-orange"></a>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB">
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.5-EE4C2C">
