@@ -176,7 +176,7 @@ Downstream training requires task CSV files, labels, and optional PDB files. Dat
 
 ProteinSage pretraining uses structure-aware protein data derived from structure resources such as the AlphaFold Protein Structure Database and Foldseek clusters.
 
-The manuscript source data, supplementary data and curated microbial-rhodopsin resources are archived on Zenodo: [ProteinSage data, DOI 10.5281/zenodo.22140385](https://doi.org/10.5281/zenodo.22140385).
+The manuscript source data, supplementary data and curated microbial-rhodopsin resources are archived on Zenodo: [ProteinSage data, DOI 10.5281/zenodo.24887167](https://doi.org/10.5281/zenodo.24887167).
 
 For downstream tasks, configs point to task-specific CSV files. The contact-map example expects:
 
