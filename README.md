@@ -1,30 +1,26 @@
 # ProteinSage
 
 <p align="center">
-  <strong>From implicit learning to explicit structural constraints for efficient protein language modeling</strong>
+  <strong><a href="https://www.nature.com/articles/s42256-026-01344-3">From implicit learning to explicit structural constraints for efficient protein language modeling</a></strong>
 </p>
 
 <p align="center">
-  <a href="https://www.biorxiv.org/content/10.64898/2026.03.17.712034v2.abstract"><img alt="Paper" src="https://img.shields.io/badge/Paper-bioRxiv-blue"></a>
+  <a href="https://doi.org/10.1038/s42256-026-01344-3"><img alt="Paper in Nature Machine Intelligence" src="https://img.shields.io/badge/Paper-Nature%20Machine%20Intelligence-blue"></a>
   <a href="https://huggingface.co/biomap-research/ProteinSage"><img alt="Weights" src="https://img.shields.io/badge/Weights-Hugging%20Face-orange"></a>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB">
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.5-EE4C2C">
   <img alt="License" src="https://img.shields.io/badge/License-Apache--2.0-green">
 </p>
 
-ProteinSage is a protein foundation model built around a simple idea: protein sequences should not have to rediscover structure from scratch. By injecting predicted structural priors into pretraining and downstream adaptation, ProteinSage gives protein language modeling an explicit structural bias while preserving the scalability and usability of modern sequence models.
+ProteinSage is a protein language model that learns from predicted protein structures during pretraining. At inference, it needs only the amino acid sequence.
 
 <p align="center">
   <img src="./fig/overview.png" width="820" alt="ProteinSage overview">
 </p>
 
-<!-- <p align="center">
-  <em>From implicit sequence learning to explicit structural constraints for efficient protein representation learning.</em>
-</p> -->
-
 ## 🧬 Why ProteinSage?
 
-Most protein language models learn from sequence alone. This scales well, but it can require very large datasets and compute budgets to implicitly recover long-range residue interactions and structural regularities. ProteinSage makes those regularities visible to the model by using predicted structural priors during learning and adaptation.
+Residues far apart in a protein sequence can be close together in the folded protein. ProteinSage uses structures from the AlphaFold Protein Structure Database to identify these pairs during pretraining. **Structure-guided masking** uses their proximity to select residues to mask. **Structural causal learning** trains the model to predict one residue from its partner.
 
 ## ⚙️ Installation
 
@@ -176,7 +172,9 @@ Downstream training requires task CSV files, labels, and optional PDB files. Dat
 
 ProteinSage pretraining uses structure-aware protein data derived from structure resources such as the AlphaFold Protein Structure Database and Foldseek clusters.
 
-The manuscript source data, supplementary data and curated microbial-rhodopsin resources are archived on Zenodo: [ProteinSage data, DOI 10.5281/zenodo.24887167](https://doi.org/10.5281/zenodo.24887167).
+The [published article](https://www.nature.com/articles/s42256-026-01344-3) includes source data for the figures and supplementary files. The [ProteinSage archive on Zenodo](https://doi.org/10.5281/zenodo.24887167) contains the source data, supplementary data and curated microbial rhodopsin resources.
+
+For contact map prediction, we used 12,009 training samples, 1,497 validation samples, and 1,500 test samples, matching the split sizes used to evaluate other models in PFMbench v1.
 
 For downstream tasks, configs point to task-specific CSV files. The contact-map example expects:
 
@@ -190,6 +188,10 @@ datasets/
 
 To run a new task, add a YAML config under `tasks/configs/` and set `Data.train_data_path`, `Data.val_data_path`, and `Data.test_data_path`.
 
+## 📋 Logs
+
+The files in [`logs/`](./logs/) record experiment configurations, training and evaluation progress, and final results.
+
 ## 📁 Repository Layout
 
 ```text
@@ -198,8 +200,7 @@ ProteinSage/
 +-- fig/                   # Figures and documentation assets
 |   +-- overview.png
 |   +-- overview.pdf
-+-- logs/
-|   +-- install_and_smoke_test.log
++-- logs/                  # Downstream, benchmark, ablation and smoke-test logs
 +-- model_zoom/            # Local pretrained checkpoint folders and model code
 +-- scripts/               # Evaluation and rerun utilities
 |   +-- smoke_test.sh
@@ -225,16 +226,19 @@ ProteinSage/
 
 ## 📝 Citation
 
-If you use ProteinSage in your research, please cite the paper once it is available.
+If you use ProteinSage in your research, please cite [our paper](https://doi.org/10.1038/s42256-026-01344-3), published in *Nature Machine Intelligence* on 16 December 2026.
 
 ```bibtex
 @article{shen2026proteinsage,
-  title={ProteinSage: From implicit learning to explicit structural constraints for efficient protein language modeling},
+  title={From implicit learning to explicit structural constraints for efficient protein language modeling},
   author={Shen, Lingdong and Chao, Linlin and Liu, Tang and Liu, Qi and Zhou, Guowei and Wang, Hao and Dong, Xinyue and Li, Tianhong and Zhang, Xiaoming and Ni, Jinren},
-  journal={bioRxiv},
-  pages={2026--03},
+  journal={Nature Machine Intelligence},
+  volume={8},
+  number={12},
+  pages={1979--1994},
   year={2026},
-  publisher={Cold Spring Harbor Laboratory}
+  doi={10.1038/s42256-026-01344-3},
+  url={https://doi.org/10.1038/s42256-026-01344-3}
 }
 ```
 
