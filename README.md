@@ -226,8 +226,6 @@ ProteinSage/
 
 ## 📝 Citation
 
-If you use ProteinSage in your research, please cite [our paper](https://doi.org/10.1038/s42256-026-01344-3), published in *Nature Machine Intelligence* on 16 December 2026.
-
 ```bibtex
 @article{shen2026proteinsage,
   title={From implicit learning to explicit structural constraints for efficient protein language modeling},
